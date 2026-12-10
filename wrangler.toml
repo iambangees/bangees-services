@@ -7,8 +7,7 @@ compatibility_date = "2025-01-01"
 workers_dev = true
 
 # KV storage for sessions, leads and the owner chat id.
-# Replace the placeholder id with the real namespace id at deploy time
-# (Cloudflare dashboard → Workers & Pages → KV, or `wrangler kv namespace create LEADS_KV`).
+# Namespace: bangees-leads (created 2026-12-10).
 [[kv_namespaces]]
 binding = "LEADS_KV"
-id = "REPLACE_WITH_REAL_KV_NAMESPACE_ID"
+id = "bb53c07710c74a7783999800c3d7a18d"
