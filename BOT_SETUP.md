@@ -123,3 +123,5 @@ channel, your status, and anywhere prospects find you.
 2. Cloudflare → worker → **Settings** → **Variables and Secrets** → edit
    `BOT_TOKEN` → paste the **new** token → save/deploy.
 3. That's all — Step 6 does not need repeating. Send `/start` to confirm.
+
+<!-- Lead bot deploys from this repo via Cloudflare Workers Builds (connected 2026-12-10). -->
