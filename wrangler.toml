@@ -1,0 +1,14 @@
+# Bangees lead bot — Cloudflare Worker config.
+# The dashboard deploy (see BOT_SETUP.md) doesn't need this file; it's here
+# so a future `wrangler deploy` works without copy-pasting code.
+name = "bangees-lead-bot"
+main = "bot/worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# KV storage for sessions, leads and the owner chat id.
+# Replace the placeholder id with the real namespace id at deploy time
+# (Cloudflare dashboard → Workers & Pages → KV, or `wrangler kv namespace create LEADS_KV`).
+[[kv_namespaces]]
+binding = "LEADS_KV"
+id = "REPLACE_WITH_REAL_KV_NAMESPACE_ID"
