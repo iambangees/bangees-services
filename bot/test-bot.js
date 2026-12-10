@@ -272,6 +272,20 @@ function freshEnv() {
   ok("correct webhook secret → 200 + handled", res.status === 200 && !!lastTo(42));
 
   reset();
+  res = await worker.fetch(new Request("https://bot.example/webhook", {
+    method: "POST",
+    headers: { "Content-Type": "application/json",
+      "X-Telegram-Bot-Api-Secret-Token": "hook-secret" },
+    body: JSON.stringify(msg(42, "/start"))
+  }), env);
+  ok("webhook secret_token header → 200 + handled", res.status === 200 && !!lastTo(42));
+
+  reset();
+  res = await worker.fetch(post("https://bot.example/webhook", msg(42, "/start")), env);
+  ok("webhook without secret header → 404, nothing sent",
+    res.status === 404 && lastPayload("sendMessage") === null);
+
+  reset();
   res = await worker.fetch(new Request("https://bot.example/setup?key=nope"), env);
   ok("/setup wrong key → 403, no setWebhook", res.status === 403 && lastPayload("setWebhook") === null);
 
@@ -280,8 +294,9 @@ function freshEnv() {
   const setupBody = await res.text();
   ok("/setup right key → 200 + confirmation", res.status === 200 && /setup complete/.test(setupBody), setupBody);
   const wh = lastPayload("setWebhook");
-  ok("/setup registers webhook at secret path with callback_query",
-    !!wh && wh.url === "https://bot.example/webhook/hook-secret" &&
+  ok("/setup registers webhook with secret_token + callback_query",
+    !!wh && wh.url === "https://bot.example/webhook" &&
+    wh.secret_token === "hook-secret" &&
     wh.allowed_updates.includes("callback_query"), JSON.stringify(wh));
   const cmds = lastPayload("setMyCommands");
   ok("/setup registers commands incl. demo",

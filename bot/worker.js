@@ -8,7 +8,8 @@
    Secrets come from the Worker's environment — NEVER from this file:
      BOT_TOKEN       the token BotFather issued for @BangeesWebsitesBot
      SETUP_KEY       a long random string you invent; guards /setup + /claim
-     WEBHOOK_SECRET  a long random string you invent; part of the webhook URL
+     WEBHOOK_SECRET  a long random string you invent; sent by Telegram as
+                     the X-Telegram-Bot-Api-Secret-Token header on /webhook
    Storage: KV binding LEADS_KV (sessions, leads, owner chat id).
    There is deliberately no token anywhere in this code. */
 
@@ -480,8 +481,12 @@ function handleSetup(request, env) {
   if (!env.BOT_TOKEN || !env.WEBHOOK_SECRET) {
     return Promise.resolve(textResponse("BOT_TOKEN or WEBHOOK_SECRET secret is not set on this Worker yet — add them in Cloudflare, then open this URL again.", 500));
   }
-  var hookUrl = url.origin + "/webhook/" + env.WEBHOOK_SECRET;
-  return apiCall(env, "setWebhook", { url: hookUrl, allowed_updates: ["message", "callback_query"] })
+  var hookUrl = url.origin + "/webhook";
+  return apiCall(env, "setWebhook", {
+      url: hookUrl,
+      secret_token: env.WEBHOOK_SECRET,
+      allowed_updates: ["message", "callback_query"]
+    })
     .then(function (wh) {
       return apiCall(env, "setMyCommands", { commands: COMMANDS }).then(function (cmds) {
         return textResponse(
@@ -497,8 +502,10 @@ function handleSetup(request, env) {
 function handleFetch(request, env) {
   var url = new URL(request.url);
   if (url.pathname === "/setup") return handleSetup(request, env);
-  if (url.pathname.indexOf("/webhook/") === 0) {
-    var secret = url.pathname.slice("/webhook/".length);
+  if (url.pathname === "/webhook" || url.pathname.indexOf("/webhook/") === 0) {
+    var secret = url.pathname === "/webhook"
+      ? request.headers.get("x-telegram-bot-api-secret-token")
+      : url.pathname.slice("/webhook/".length);
     if (!env.WEBHOOK_SECRET || secret !== env.WEBHOOK_SECRET) {
       return Promise.resolve(textResponse("Not found", 404));
     }
