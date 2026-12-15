@@ -16,7 +16,7 @@ assert(used.length >= 60, 'data-icon slots ' + used.length);
 for (const n of used) assert(I.ICONS[n], 'data-icon not in registry: ' + n);
 
 // SW check
-assert(src.includes('bangees-services-v15'), 'sw version');
+assert(src.includes('bangees-services-v16'), 'sw version');
 assert(src.includes('"./icons.js"'), 'sw assets icons.js');
 assert(html.includes('<script src="icons.js"></script>'), 'icons.js loaded');
 
