@@ -21,7 +21,7 @@ assert(src.includes('"./icons.js"'), 'sw assets icons.js');
 assert(html.includes('<script src="icons.js"></script>'), 'icons.js loaded');
 
 // EXACT CONTENT that must not change
-for (const t of ['₦75,000', '₦180,000', '₦300,000', '₦15,000', '35 live projects', 'Thirty-five',
+for (const t of ['₦75,000', '₦180,000', '₦300,000', '₦15,000', '36 live projects', 'Thirty-six',
   '₦10,000–₦30,000', '2–3 days', '5–7 days', 'Live in 2–7 days', '50% deposit',
   'https://x.com/iamBangees', 'https://iambangees.github.io/bangees-hub/',
   'https://discaro.vercel.app', 'https://iambangees.github.io/show-picker/',
