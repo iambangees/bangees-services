@@ -1,4 +1,4 @@
-const CACHE = "bangees-services-v11";
+const CACHE = "bangees-services-v12";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
