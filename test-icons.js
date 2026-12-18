@@ -16,12 +16,12 @@ assert(used.length >= 60, 'data-icon slots ' + used.length);
 for (const n of used) assert(I.ICONS[n], 'data-icon not in registry: ' + n);
 
 // SW check
-assert(src.includes('bangees-services-v16'), 'sw version');
+assert(src.includes('bangees-services-v17'), 'sw version');
 assert(src.includes('"./icons.js"'), 'sw assets icons.js');
 assert(html.includes('<script src="icons.js"></script>'), 'icons.js loaded');
 
 // EXACT CONTENT that must not change
-for (const t of ['₦75,000', '₦180,000', '₦300,000', '₦15,000', '36 live projects', 'Thirty-six',
+for (const t of ['₦75,000', '₦180,000', '₦300,000', '₦15,000', '37 live projects', 'Thirty-seven',
   '₦10,000–₦30,000', '2–3 days', '5–7 days', 'Live in 2–7 days', '50% deposit',
   'https://x.com/iamBangees', 'https://iambangees.github.io/bangees-hub/',
   'https://discaro.vercel.app', 'https://iambangees.github.io/show-picker/',

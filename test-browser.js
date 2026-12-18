@@ -36,7 +36,7 @@ const server = http.createServer((req, res) => { let p = decodeURIComponent(req.
   assert(m.tg.some(h => decodeURIComponent(h).includes('Hello Bangees, I am interested in the Launch (₦75,000) package for my business.')), 'launch plan prefill');
   assert(m.tg.some(h => decodeURIComponent(h).includes('Hello Bangees, I am interested in the Business (₦180,000) package for my business.')), 'business plan prefill');
   assert(m.tg.some(h => decodeURIComponent(h).includes('Hello Bangees, I would like a website for my business.')), 'generic prefill');
-  for (const t of ['₦75,000', '₦180,000', '₦300,000', '₦15,000', '36 live projects as proof', 'Thirty-six live projects'])
+  for (const t of ['₦75,000', '₦180,000', '₦300,000', '₦15,000', '37 live projects as proof', 'Thirty-seven live projects'])
     assert(m.text.includes(t), 'price/content in DOM: ' + t);
   assert(m.x && m.hub, 'x + hub links');
   assert(m.checks >= 17, 'check icons ' + m.checks);
