@@ -335,8 +335,16 @@
     });
   }
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (r) { r.update().catch(function () {}); }).catch(() => {}));
   }
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+  var __hadSW = !!navigator.serviceWorker.controller, __relSW = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (__hadSW && !__relSW) { __relSW = true; location.reload(); }
+  });
+}
 </script>
 </body>
 </html>
